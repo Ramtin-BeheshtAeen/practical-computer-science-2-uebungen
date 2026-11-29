@@ -83,7 +83,7 @@ public class MST
         }
 
         // Der Startknoten hat keinen Vorgänger.
-        edges[start] = -1;
+        //edges[start] = -1;
         return edges;
     }
 }

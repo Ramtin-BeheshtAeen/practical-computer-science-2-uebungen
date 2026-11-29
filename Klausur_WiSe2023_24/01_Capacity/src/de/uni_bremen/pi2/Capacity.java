@@ -24,6 +24,20 @@ public class Capacity
     public static int grow(final int currentCapacity, final int indexThatMustFit)
     {
         // TODO: Aufgabe 1 (Zeilen 27-31 der Musterlösung)
-        return 0;
+        int newCap = currentCapacity;
+
+        if (newCap == 0){
+            newCap+=1;
+        }
+
+
+        while (newCap <= indexThatMustFit ) {
+            if (newCap > Integer.MAX_VALUE / 2){
+                return Integer.MAX_VALUE;
+            }
+            newCap = newCap * 2;
+        }
+        return newCap;
+
     }
 }

@@ -46,7 +46,10 @@ public class MinimumSpanningTree
             // TODO: Aufgabe 5 (Musterlösung: 8 Zeilen)
             // Ist das Ziel der Kante noch nicht im Baum, die Kante in den
             // Baum aufnehmen und alle Kanten des Ziels in die Front legen.
+
+
         }
+
         return edges;
     }
 }
