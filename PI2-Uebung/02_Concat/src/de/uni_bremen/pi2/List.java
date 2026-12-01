@@ -28,8 +28,14 @@ public class List
         if (first == null) {
             return second;
         }
+//        Elem<E> last = first;
+//        for (; last.getNext() != null; last = last.getNext()) ;
+//        last.setNext(second);
+//        return first;
         Elem<E> last = first;
-        for (; last.getNext() != null; last = last.getNext()) ;
+        while(last.getNext() != null){
+            last = last.getNext();
+        }
         last.setNext(second);
         return first;
     }
@@ -150,13 +156,15 @@ public class List
         // TODO: Aufgabe 1 (Zeilen 3-11 der Musterlösung)
         // Drei Fälle: Liste leer / erstes Element passt / sonst rekursiv.
         // Der dritte Fall erzeugt ein neues Elem, es wird nichts umgehängt.
-        if (first == null || first==key){
-            return first.getNext();
-        } else {
-            first.setNext(removeKey(first.getNext(), key));
+        if (first == null)  {return  null;}
+        else if (first.getValue().equals(key)) {return first.getNext();}
+        else {
+            //first.setNext(removeKey(first.getNext(), key));
+            return new Elem<>(first.getValue(), removeKey(first.getNext(), key));
+
         }
 
-        return first;
+        //return first;
     }
 
     // ==================================================================
