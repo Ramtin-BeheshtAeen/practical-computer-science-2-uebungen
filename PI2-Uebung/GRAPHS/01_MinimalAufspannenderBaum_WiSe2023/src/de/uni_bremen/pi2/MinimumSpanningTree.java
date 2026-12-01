@@ -48,6 +48,8 @@ public class MinimumSpanningTree
             // Baum aufnehmen und alle Kanten des Ziels in die Front legen.
 
 
+
+
         }
 
         return edges;

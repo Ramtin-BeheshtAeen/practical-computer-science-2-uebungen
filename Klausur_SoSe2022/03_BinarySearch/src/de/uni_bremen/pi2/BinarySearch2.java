@@ -23,6 +23,6 @@ public class BinarySearch2
      */
     public static <E extends Comparable<E>> int binarySearch(final E[] array, final E key)
     {
-    
+
     }
 }
