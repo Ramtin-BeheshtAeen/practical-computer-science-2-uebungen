@@ -27,22 +27,6 @@ public class BinarySearch
      */
     public static <T extends Comparable<T>> int binarySearch(final T[] array, final T key)
     {
-        int right = array.length - 1 ;
-        int left  = 0;
-
-        while(left <= right){
-            int mid = (left + right) / 2;
-            int c   = array[mid].compareTo(key);
-            if (c == 0 ){
-                return mid;
-            }
-            else if (c > 0){
-                right = mid - 1;
-            }
-            else {
-                left = mid + 1;
-            }
-        }
-        return -left -1;
+        return 0;
     }
 }

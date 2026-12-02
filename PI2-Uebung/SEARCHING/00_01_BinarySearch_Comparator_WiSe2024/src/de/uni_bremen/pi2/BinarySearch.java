@@ -29,21 +29,19 @@ public class BinarySearch
     public static <T> int binarySearch(final T[] array, final T key, final Comparator<T> order)
     {
         // TODO: Aufgabe 3 (Musterlösung: 12 Zeilen)
-        int left  = 0;
-        int right = array.length - 1 ;
+       int left  = 0;
+       int right = array.length - 1;
 
-        while(left <= right){
-            int mid = (left + right) / 2;
-            int c = order.compare(array[mid], key);
-            if (c == 0 ){
-                return mid;
-            } else if (c < 0) {
-                left = mid + 1;
-            } else {
-                right = mid - 1;
-            }
-        }
+       while (left <= right){
+           int middle = (left + right) / 2 ;
+           int c  = order.compare(array[middle], key);
 
-        return -1;
+           if(c < 0){
+               left = middle + 1;
+           } else if (c > 0){
+               right = middle - 1;
+           } else {return middle;}
+       }
+       return -1;
     }
 }

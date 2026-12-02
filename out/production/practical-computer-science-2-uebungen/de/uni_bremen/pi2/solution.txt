@@ -1,49 +1,74 @@
 package de.uni_bremen.pi2;
 
+import java.util.Arrays;
+import java.util.PriorityQueue;
+
 /**
- * Aufgabe 3: Array aufteilen anhand eines Pivot-Elements (20 %).
- * Klausur WiSe 2022/23 und SoSe 2026 (dort Aufgabe 3, nicht bearbeitet).
+ * Aufgabe 5: Minimal aufspannende Bäume nach Jarnik, Prim und Dijkstra (20 %).
+ * Klausur WiSe 2022/23.
  *
- * Außer dem Comparable dürfen keine Klassen der Laufzeitbibliothek
- * verwendet werden.
+ * Es dürfen keine Klassen der Laufzeitbibliothek außer den hier sowieso
+ * schon genutzten verwendet werden.
  */
-public class Partition
+public class MinimumSpanningTree
 {
     /**
-     * Teilt ein Array so auf, dass vorne alle Elemente stehen, die kleiner als
-     * das Pivot-Element sind, und dahinter alle, die größer oder gleich sind.
-     * Die Reihenfolge innerhalb der beiden Teile ist egal. Es dürfen nur
-     * Elemente vertauscht werden (Methode swap).
-     * @param array Das Array, das aufgeteilt wird. Wird nicht null sein, seine
-     *              Elemente auch nicht.
-     * @param pivot Das Pivot-Element. Muss nicht im Array vorkommen.
-     * @param <E> Der Typ der Elemente.
-     * @return Der Index des ersten Elements, das größer oder gleich dem
-     *         Pivot-Element ist, d.h. die Anzahl der kleineren Elemente.
+     * Bestimmt mit dem Verfahren von Jarnik, Prim und Dijkstra einen minimal
+     * aufspannenden Baum eines ungerichteten Graphen.
+     * @param adjacencyMatrix Die Nachbarschaftsmatrix. Sie ist quadratisch,
+     *         symmetrisch und nicht null. Ist adjacencyMatrix[i][j] ungleich
+     *         null, gibt es eine Kante zwischen i und j mit diesem Gewicht.
+     * @param start Der Startknoten (die Wurzel des Baums). Ist auf jeden Fall
+     *         ein gültiger Index für adjacencyMatrix.
+     * @return Ein Array, das für jeden Knoten seinen Vorgänger im Baum enthält.
+     *         Der Startknoten ist sein eigener Vorgänger. Knoten, die nicht
+     *         erreicht werden können, haben den Eintrag -1.
      */
-    public static <E extends Comparable<E>> int partition(final E[] array, final E pivot)
+    public static int[] minimumSpanningTree(final Integer[][] adjacencyMatrix, final int start)
     {
-        int i = 0;
-        for (int j = 0; j <= array.length - 1; j++){
-            if(array[j].compareTo(pivot) < 0){
-                swap(array, i, j);
-                i++;
+        // Noch kein Knoten ist im Baum, außer dem Startknoten.
+        final int[] edges = new int[adjacencyMatrix.length];
+        Arrays.fill(edges, -1);
+        edges[start] = start;
+
+        // Die Front enthält Kanten {von, nach}, sortiert nach ihrem Gewicht.
+        final PriorityQueue<int[]> frontier = new PriorityQueue<>(
+                (a, b) -> Integer.compare(adjacencyMatrix[a[0]][a[1]], adjacencyMatrix[b[0]][b[1]]));
+        for (int neighbor = 0; neighbor < adjacencyMatrix[start].length; ++neighbor) {
+            if (adjacencyMatrix[start][neighbor] != null) {
+                frontier.add(new int[] {start, neighbor});
             }
         }
-        return i;
-    }
 
-    /**
-     * Vertauscht zwei Elemente eines Arrays.
-     * @param array Das Array.
-     * @param i Der Index des einen Elements.
-     * @param j Der Index des anderen Elements.
-     * @param <E> Der Typ der Elemente.
-     */
-    private static <E> void swap(final E[] array, final int i, final int j)
-    {
-        final E temp = array[i];
-        array[i] = array[j];
-        array[j] = temp;
+        while (!frontier.isEmpty()) {
+            final int[] edge = frontier.poll();
+
+            // TODO: Aufgabe 5 (Musterlösung: 8 Zeilen)
+            // Ist das Ziel der Kante noch nicht im Baum, die Kante in den
+            // Baum aufnehmen und alle Kanten des Ziels in die Front legen.
+            int from = edge[0];
+            int to   = edge[1];
+
+            // is this new?
+            if (edges[to] == -1){
+                // write the letter: to hangs on from:
+                edges[to]  = from;
+
+                // but only those leading to cities not in the tree yet (!= null and no letter)
+                for (int nachbar = 0; nachbar < adjacencyMatrix[to].length ; ++nachbar){
+                    if (edges[nachbar] == -1 && adjacencyMatrix[to][nachbar] != null){
+                        frontier.add(new int[] {to, nachbar});
+                    }else {continue;}
+                }
+            }
+
+
+        }
+
+        // Der Startknoten hat keinen Vorgänger.
+//        edges[start] = -1;
+        //already is up there
+//
+        return edges;
     }
 }
