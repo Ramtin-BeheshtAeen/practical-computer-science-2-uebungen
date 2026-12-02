@@ -24,6 +24,23 @@ public class RBTree
     public static int blackDepthOfLeafs(final RBNode root)
     {
         // TODO: Aufgabe 5 (Musterlösung: 6 Zeilen)
-        return -2; // Platzhalter, damit vor deiner Lösung kein Test zufällig grün ist
+//        return -2; // Platzhalter, damit vor deiner Lösung kein Test zufällig grün ist
+
+            if (root == null) {
+                return 0;                      // a leaf (null) counts 0
+            }
+
+            final int left = blackDepthOfLeafs(root.getLeft());
+            final int right = blackDepthOfLeafs(root.getRight());
+
+            if (left == -1 || left != right) {
+                return -1;                     // error below, or the two sides differ
+            }
+
+            if (root.isBlack()) {
+                return left + 1;               // the node ITSELF counts if it's black
+            } else {
+                return left;                   // red nodes don't count
+            }
     }
 }

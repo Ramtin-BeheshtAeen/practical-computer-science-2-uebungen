@@ -9,6 +9,8 @@
       <sourceFolder url="file://$MODULE_DIR$/PI2-Uebung/GRAPHS/01_MinimalAufspannenderBaum_WiSe2023/test" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/PI2-Uebung/02_Concat/src/de/uni_bremen/pi2" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/PI2-Uebung/02_Concat/test" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/PI2-Uebung/TREES/01_RBTree_Schwarztiefe_SoSe2023_SoSe2026/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/PI2-Uebung/TREES/01_RBTree_Schwarztiefe_SoSe2023_SoSe2026/test" isTestSource="true" />
     </content>
     <content url="file://$MODULE_DIR$/out" />
     <orderEntry type="inheritedJdk" />
