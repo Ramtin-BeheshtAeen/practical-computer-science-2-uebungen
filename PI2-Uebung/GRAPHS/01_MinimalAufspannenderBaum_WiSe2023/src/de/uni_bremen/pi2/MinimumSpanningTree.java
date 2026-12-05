@@ -46,7 +46,20 @@ public class MinimumSpanningTree
             // TODO: Aufgabe 5 (Musterlösung: 8 Zeilen)
             // Ist das Ziel der Kante noch nicht im Baum, die Kante in den
             // Baum aufnehmen und alle Kanten des Ziels in die Front legen.
+            int from = edge [0];
+            int to   = edge [1];
 
+            // if it is new write to it
+            if (edges[to] == -1){
+                edges[to] = from;
+            }
+
+            for (int nachbar = 0; nachbar < adjacencyMatrix[to].length; nachbar++){
+                //path exsist and it is not already visited:
+                if(adjacencyMatrix[to][nachbar] != null && edges[nachbar] == -1){
+                    frontier.add(new int[] {to, nachbar});
+                }
+            }
 
 
 

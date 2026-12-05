@@ -48,6 +48,24 @@ public class Dijkstra
             // Alle Nachbarn von node durchgehen. Ist der Weg über node kürzer
             // als die bisher bekannte Distanz, diese aktualisieren und den
             // Nachbarn (neu) in die Front einsortieren.
+            final int cityIndex = node;
+
+            for(int nachbarCityIndex = 0; nachbarCityIndex < adjacencyMatrix[cityIndex].length; nachbarCityIndex++){
+                //check if path exsists:
+                if(adjacencyMatrix[cityIndex][nachbarCityIndex] != null){
+                    int road = adjacencyMatrix[cityIndex][nachbarCityIndex];
+                    if( shortestDistances[cityIndex]  + road < shortestDistances[nachbarCityIndex]){
+                        //  current distance  + road from current to nachbar is smaller than nachbar (delete the nachbar)
+                        frontier.remove(nachbarCityIndex);
+                        // write the smaller path (dist current + dist road to the distances)
+                        shortestDistances[nachbarCityIndex] = shortestDistances[cityIndex]  + road;
+                        frontier.add(nachbarCityIndex);
+
+                    }
+                }
+            }
+
+
         }
         return shortestDistances;
     }

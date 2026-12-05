@@ -156,13 +156,8 @@ public class List
         // TODO: Aufgabe 1 (Zeilen 3-11 der Musterlösung)
         // Drei Fälle: Liste leer / erstes Element passt / sonst rekursiv.
         // Der dritte Fall erzeugt ein neues Elem, es wird nichts umgehängt.
-        if(first == null){return null;}
-        else if(first.getValue().equals(key)) {return first.getNext();}
-        else {
-            return new Elem<>(first.getValue(), removeKey(first.getNext(), key));
-//                                              └──────────── next ─────────────┘
-        }
-        //return first;
+       return  null;
+
     }
 
     // ==================================================================
@@ -218,12 +213,7 @@ public class List
     public static <E> Elem<E> removeRecursive(final Elem<E> first, final int index)
     {
         // TODO: Aufgabe 2 (Zeilen 25-29 der Musterlösung)
-        // Basisfall: index == 0  ->  den Rest der Liste zurückgeben.
-        // Sonst:     first.setNext(removeRecursive(?, ?));  return ?;
-        if(index == 0){
-            return first.getNext();
-        }
-        first.setNext(removeRecursive(first.getNext(), index -1));
+
         return first;
     }
 }
